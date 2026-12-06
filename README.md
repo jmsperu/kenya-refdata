@@ -76,3 +76,10 @@ Notes per dataset (caveats, corrections made while transcribing, gaps) are in ea
 Edit or replace the CSV, update its manifest (as_of, source_url, notes), run
 `python3 scripts/regen_manifests.py` to refresh sha256 / row_count, `python3 scripts/validate.py`, bump `version`
 in the manifests, and tag the release (semver: new rows / datasets = minor, corrections = patch).
+
+## Licence
+
+The data in this repository is licensed under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+licence (CC BY 4.0), see `LICENSE`. You may copy, adapt and use it, including commercially, if you credit
+"kenya-refdata by James Peru" and link to this repository. The underlying facts come from the public sources
+named in each manifest; those sources keep their own terms.
