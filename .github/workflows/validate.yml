@@ -1,14 +1,25 @@
 name: validate
 
+# Runs on our own self-hosted runner. This repository is public, so the
+# workflow never runs for pull requests: code from a fork must not run on our
+# machine. It runs on pushes to main and when started by hand.
 on:
   push:
-  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    if: github.repository == 'jmsperu/kenya-refdata'
+    runs-on: [self-hosted, linux, kenya-refdata]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
